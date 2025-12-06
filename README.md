@@ -96,6 +96,52 @@ The CUDA version processes all physics and collision detection on the GPU, allow
 
 ---
 
+## Testing
+
+### Code Validation (No GPU Required)
+
+Validate code structure and implementation without CUDA hardware:
+```bash
+./validate.sh
+```
+
+This script checks:
+- File structure and required files
+- CUDA kernel implementations
+- Host function definitions
+- Test coverage
+- Code quality (memory management, error handling, synchronization)
+- Build configuration
+
+**Validation Results**: 36 checks covering all critical components
+
+### Full CUDA Tests (GPU Required)
+
+Run comprehensive CUDA tests on GPU hardware:
+```bash
+make test
+```
+
+The test suite includes:
+- **Initialization Tests**: Verify grid and ball setup
+- **Physics Tests**: Validate ball movement and speed constraints
+- **Collision Tests**: Check tile ownership changes
+- **Score Tests**: Verify parallel score computation
+- **Reset Tests**: Ensure proper state restoration
+- **Stability Tests**: Long-running simulation (5000 iterations)
+
+Tests verify:
+- Ball positions stay within bounds
+- Speeds clamped between MIN_SPEED and MAX_SPEED
+- Territory ownership changes occur
+- Scores always sum to total grid size
+- No NaN or infinite values in physics
+- Proper CUDA memory management
+
+**Test Coverage**: 8 test functions with detailed assertions
+
+---
+
 ## Cleaning
 
 Remove compiled objects and executable:
